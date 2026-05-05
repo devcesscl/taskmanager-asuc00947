@@ -84,3 +84,4 @@ docker run -p 5000:5000 taskmanager:1.0
 | PATCH | `/api/tasks/<id>/complete` | Marcar como completada |
 | DELETE | `/api/tasks/<id>` | Eliminar tarea |
 | GET | `/api/stats` | Estadísticas generales |
+# Rama develop activa
