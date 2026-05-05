@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskManager – Gestión de Tareas</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>📋 TaskManager</h1>
+      <p class="subtitle">Gestión simple y efectiva de tareas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats bar -->
+    <section class="stats-bar">
+      <div class="stat" id="stat-total">
+        <span class="stat-number">{{ stats.total }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat" id="stat-pending">
+        <span class="stat-number">{{ stats.pending }}</span>
+        <span class="stat-label">Pendientes</span>
+      </div>
+      <div class="stat" id="stat-completed">
+        <span class="stat-number">{{ stats.completed }}</span>
+        <span class="stat-label">Completadas</span>
+      </div>
+    </section>
+
+    <!-- New task form -->
+    <section class="card form-card">
+      <h2>Nueva Tarea</h2>
+      <div class="form-row">
+        <input id="inp-title" type="text" placeholder="Título de la tarea *" maxlength="120" />
+        <select id="inp-priority">
+          <option value="alta">🔴 Alta</option>
+          <option value="media" selected>🟡 Media</option>
+          <option value="baja">🟢 Baja</option>
+        </select>
+      </div>
+      <textarea id="inp-description" placeholder="Descripción (opcional)" rows="2"></textarea>
+      <button id="btn-add" class="btn btn-primary">Agregar Tarea</button>
+      <p id="form-error" class="error-msg hidden"></p>
+    </section>
+
+    <!-- Filter bar -->
+    <section class="filter-bar">
+      <span>Filtrar por prioridad:</span>
+      <button class="filter-btn active" data-priority="">Todas</button>
+      <button class="filter-btn" data-priority="alta">🔴 Alta</button>
+      <button class="filter-btn" data-priority="media">🟡 Media</button>
+      <button class="filter-btn" data-priority="baja">🟢 Baja</button>
+    </section>
+
+    <!-- Task list -->
+    <section id="task-list" class="task-list">
+      {% if not tasks %}
+        <p class="empty-msg" id="empty-msg">No hay tareas aún. ¡Empieza agregando una!</p>
+      {% endif %}
+      {% for task in tasks %}
+        <article class="task-card priority-{{ task.priority }} {% if task.completed %}completed{% endif %}"
+                 data-id="{{ task.id }}" data-priority="{{ task.priority }}">
+          <div class="task-header">
+            <span class="priority-badge {{ task.priority }}">
+              {% if task.priority == 'alta' %}🔴{% elif task.priority == 'media' %}🟡{% else %}🟢{% endif %}
+              {{ task.priority|capitalize }}
+            </span>
+            <span class="task-date">{{ task.created_at }}</span>
+          </div>
+          <h3 class="task-title">{{ task.title }}</h3>
+          {% if task.description %}
+            <p class="task-desc">{{ task.description }}</p>
+          {% endif %}
+          <div class="task-actions">
+            {% if not task.completed %}
+              <button class="btn btn-success btn-sm btn-complete" data-id="{{ task.id }}">✔ Completar</button>
+            {% else %}
+              <span class="badge-done">✔ Completada</span>
+            {% endif %}
+            <button class="btn btn-danger btn-sm btn-delete" data-id="{{ task.id }}">✖ Eliminar</button>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>TaskManager · Universidad Continental · Construcción de Software ASUC00947</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
