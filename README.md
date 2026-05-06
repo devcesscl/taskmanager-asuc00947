@@ -1,6 +1,6 @@
 # TaskManager 📋
 
-Aplicación web de gestión de tareas desarrollada como evaluación final del curso **Construcción de Software (ASUC00947)** – Universidad Continental.
+Aplicación web de gestión de tareas desarrollada como evaluación final del curso **Construcción de Software** – Universidad Continental.
 
 ## Tecnologías
 
